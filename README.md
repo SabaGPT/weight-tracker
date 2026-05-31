@@ -1,74 +1,82 @@
 # 体重反馈控制器
 
-这是一个静态 PWA。部署到 HTTPS 后，可以在 iPhone、Android、Windows 和 Mac 上从浏览器安装使用。
+一个极简体重追踪 PWA。每天早上只输入体重，应用会根据昨日变化、3 日趋势和目标体重，给出当天饮食策略。
 
-## GitHub Pages 部署
+## 在线地址
 
-1. 在 GitHub 新建空仓库，例如 `weight-tracker`。
-2. 在本地添加远程仓库：
+GitHub 仓库：
 
-```powershell
-git remote add origin https://github.com/<你的用户名>/weight-tracker.git
+```text
+https://github.com/SabaGPT/weight-tracker
 ```
 
-3. 推送到 GitHub：
+GitHub Pages 地址：
 
-```powershell
-git branch -M main
-git push -u origin main
+```text
+https://sabagpt.github.io/weight-tracker/
 ```
 
-4. 在 GitHub 仓库打开：
+如果 Pages 还没有启用，请在仓库设置里打开：
 
 ```text
 Settings -> Pages -> Build and deployment -> Deploy from a branch
-```
-
-5. 选择：
-
-```text
 Branch: main
 Folder: / (root)
 ```
 
-保存后，访问：
+## 手机安装
 
-```text
-https://<你的用户名>.github.io/weight-tracker/
-```
+iPhone：
 
-手机打开这个 HTTPS 地址后即可安装。
+1. 用 Safari 打开 `https://sabagpt.github.io/weight-tracker/`
+2. 点底部分享按钮
+3. 选择“添加到主屏幕”
 
-## 临时局域网使用
+Android：
 
-手机不能直接打开电脑上的 `D:\` 文件。把电脑和手机连到同一个 Wi-Fi 后，在这个目录运行：
+1. 用 Chrome 打开 `https://sabagpt.github.io/weight-tracker/`
+2. 点右上角菜单
+3. 选择“安装应用”或“添加到主屏幕”
+
+电脑：
+
+1. 用 Chrome 或 Edge 打开 `https://sabagpt.github.io/weight-tracker/`
+2. 点击地址栏右侧的安装入口
+
+## 功能
+
+- 每天只输入一个体重数字
+- 默认目标体重：55kg
+- 自动判断正常日、收紧日、纠偏日、恢复日
+- 显示比昨天、3 日趋势、目标差距
+- 最近 14 条记录趋势图
+- 支持安装到手机主屏幕
+- 支持离线打开
+
+## 数据说明
+
+数据保存在当前设备浏览器的本地存储里，不会上传服务器，也不会自动同步到其他设备。
+
+如果换手机、清理浏览器数据、切换浏览器，历史记录不会自动带过去。
+
+## 本地预览
+
+在项目目录运行：
 
 ```powershell
 python -m http.server 8080 --bind 0.0.0.0
 ```
 
-然后在 iPhone Safari 打开：
+然后打开：
+
+```text
+http://127.0.0.1:8080
+```
+
+手机临时测试时，把电脑和手机连到同一个 Wi-Fi，再用手机访问：
 
 ```text
 http://电脑局域网IP:8080
 ```
 
-局域网 HTTP 适合测试。不同手机浏览器可能不会把 HTTP 页面当成完整可安装应用。
-
-## 正式安装使用
-
-把整个 `project/weight-tracker` 目录部署到任意静态网站服务，并开启 HTTPS，例如：
-
-- GitHub Pages
-- Cloudflare Pages
-- Netlify
-- Vercel 静态部署
-- 自己的 HTTPS 服务器
-
-部署后：
-
-- iPhone：用 Safari 打开 HTTPS 地址，点分享按钮，选择“添加到主屏幕”。
-- Android：用 Chrome 打开 HTTPS 地址，点菜单里的“安装应用”或“添加到主屏幕”。
-- 电脑：用 Chrome 或 Edge 打开 HTTPS 地址，点地址栏右侧的安装入口。
-
-数据保存在当前设备浏览器的本地存储里，不会自动同步到其他设备。
+正式安装建议使用 GitHub Pages 的 HTTPS 地址。
