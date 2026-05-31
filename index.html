@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#126a5a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="体重记录">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>体重反馈控制器</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">每日早晨</p>
+          <h1>体重反馈控制器</h1>
+        </div>
+        <div class="hero-actions">
+          <button class="icon-button" id="installButton" type="button" aria-label="安装">
+            <span aria-hidden="true">⇩</span>
+          </button>
+          <button class="icon-button" id="settingsButton" type="button" aria-label="设置">
+            <span aria-hidden="true">⚙</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="record-panel" aria-labelledby="recordTitle">
+        <div class="section-heading">
+          <h2 id="recordTitle">今天体重</h2>
+          <p id="todayDate"></p>
+        </div>
+        <form id="weightForm" class="weight-form">
+          <label class="weight-input-label">
+            <span>kg</span>
+            <input id="weightInput" name="weight" type="number" inputmode="decimal" enterkeyhint="done" autocomplete="off" min="20" max="300" step="0.1" placeholder="55.0" required>
+          </label>
+          <button class="primary-button" type="submit">记录</button>
+        </form>
+      </section>
+
+      <section class="advice-panel" aria-labelledby="adviceMode">
+        <div class="mode-row">
+          <div>
+            <p class="eyebrow">今日策略</p>
+            <h2 id="adviceMode">等待记录</h2>
+          </div>
+          <span id="modeBadge" class="mode-badge neutral">未开始</span>
+        </div>
+        <p id="adviceSummary" class="advice-summary">输入今天早晨体重后，这里会给出今天怎么吃。</p>
+        <ul id="adviceList" class="advice-list"></ul>
+      </section>
+
+      <section class="metrics-grid" aria-label="体重指标">
+        <div class="metric">
+          <span>比昨天</span>
+          <strong id="deltaMetric">--</strong>
+        </div>
+        <div class="metric">
+          <span>3 日趋势</span>
+          <strong id="threeDayMetric">--</strong>
+        </div>
+        <div class="metric">
+          <span>目标差距</span>
+          <strong id="targetMetric">--</strong>
+        </div>
+      </section>
+
+      <section class="trend-panel" aria-labelledby="trendTitle">
+        <div class="section-heading">
+          <h2 id="trendTitle">趋势</h2>
+          <p id="entryCount">0 条记录</p>
+        </div>
+        <div id="chart" class="chart" role="img" aria-label="最近体重趋势图"></div>
+      </section>
+    </main>
+
+    <dialog id="settingsDialog" class="settings-dialog">
+      <form method="dialog" class="settings-form" id="settingsForm">
+        <div class="section-heading">
+          <h2>设置</h2>
+          <button class="icon-button" value="cancel" type="submit" aria-label="关闭">×</button>
+        </div>
+        <label>
+          <span>目标体重 kg</span>
+          <input id="targetWeightInput" type="number" inputmode="decimal" min="20" max="300" step="0.1" required>
+        </label>
+        <label>
+          <span>早餐时间</span>
+          <input id="firstMealInput" type="time" required>
+        </label>
+        <label>
+          <span>最晚结束进食</span>
+          <input id="lastMealInput" type="time" required>
+        </label>
+        <label class="toggle-row">
+          <span>允许严格纠偏建议</span>
+          <input id="strictModeInput" type="checkbox">
+        </label>
+        <button class="primary-button" value="default" type="submit">保存设置</button>
+      </form>
+    </dialog>
+
+    <dialog id="installDialog" class="settings-dialog">
+      <div class="settings-form">
+        <div class="section-heading">
+          <h2>安装到手机</h2>
+          <button class="icon-button" id="closeInstallButton" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="install-copy">
+          <p><strong>iPhone</strong>：用 Safari 打开这个地址，点分享按钮，然后选“添加到主屏幕”。</p>
+          <p><strong>Android</strong>：用 Chrome 打开这个地址，点菜单里的“安装应用”或“添加到主屏幕”。</p>
+          <p><strong>电脑</strong>：用 Chrome 或 Edge 打开后，地址栏右侧会出现安装入口。</p>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
