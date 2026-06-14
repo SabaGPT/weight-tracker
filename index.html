@@ -17,12 +17,12 @@
     <main class="app-shell">
       <section class="hero">
         <div>
-          <p class="eyebrow">每日早晨</p>
+          <p class="eyebrow">每日早晚</p>
           <h1>体重反馈控制器</h1>
         </div>
         <div class="hero-actions">
           <button class="icon-button" id="installButton" type="button" aria-label="安装">
-            <span aria-hidden="true">⇩</span>
+            <span aria-hidden="true">↓</span>
           </button>
           <button class="icon-button" id="settingsButton" type="button" aria-label="设置">
             <span aria-hidden="true">⚙</span>
@@ -35,10 +35,14 @@
           <h2 id="recordTitle">今天体重</h2>
           <p id="todayDate"></p>
         </div>
-        <form id="weightForm" class="weight-form">
+        <form id="weightForm" class="weight-form two-inputs">
           <label class="weight-input-label">
-            <span>kg</span>
-            <input id="weightInput" name="weight" type="number" inputmode="decimal" enterkeyhint="done" autocomplete="off" min="20" max="300" step="0.1" placeholder="55.0" required>
+            <small>早晨 kg</small>
+            <input id="morningWeightInput" name="morningWeight" type="number" inputmode="decimal" enterkeyhint="next" autocomplete="off" min="20" max="300" step="0.1" placeholder="55.0">
+          </label>
+          <label class="weight-input-label">
+            <small>晚上 kg</small>
+            <input id="eveningWeightInput" name="eveningWeight" type="number" inputmode="decimal" enterkeyhint="done" autocomplete="off" min="20" max="300" step="0.1" placeholder="55.6">
           </label>
           <button class="primary-button" type="submit">记录</button>
         </form>
@@ -56,10 +60,14 @@
         <ul id="adviceList" class="advice-list"></ul>
       </section>
 
-      <section class="metrics-grid" aria-label="体重指标">
+      <section class="metrics-grid four" aria-label="体重指标">
         <div class="metric">
-          <span>比昨天</span>
+          <span>比昨天早晨</span>
           <strong id="deltaMetric">--</strong>
+        </div>
+        <div class="metric">
+          <span>夜间回落</span>
+          <strong id="overnightMetric">--</strong>
         </div>
         <div class="metric">
           <span>3 日趋势</span>
@@ -73,10 +81,10 @@
 
       <section class="trend-panel" aria-labelledby="trendTitle">
         <div class="section-heading">
-          <h2 id="trendTitle">趋势</h2>
+          <h2 id="trendTitle">体重变化</h2>
           <p id="entryCount">0 条记录</p>
         </div>
-        <div id="chart" class="chart" role="img" aria-label="最近体重趋势图"></div>
+        <div id="chart" class="chart" role="img" aria-label="最近早晚体重变化折线图"></div>
       </section>
     </main>
 
@@ -102,7 +110,31 @@
           <span>允许严格纠偏建议</span>
           <input id="strictModeInput" type="checkbox">
         </label>
+        <div class="backup-actions">
+          <button class="secondary-button" id="exportButton" type="button">导出数据备份</button>
+          <button class="secondary-button" id="importButton" type="button">导入历史数据</button>
+        </div>
         <button class="primary-button" value="default" type="submit">保存设置</button>
+      </form>
+    </dialog>
+
+    <dialog id="importDialog" class="settings-dialog">
+      <form method="dialog" class="settings-form" id="importForm">
+        <div class="section-heading">
+          <h2>导入历史数据</h2>
+          <button class="icon-button" value="cancel" type="submit" aria-label="关闭">×</button>
+        </div>
+        <label>
+          <span>选择 JSON 备份文件</span>
+          <input id="importFileInput" type="file" accept=".json,application/json">
+        </label>
+        <label>
+          <span>或粘贴历史早晨体重</span>
+          <textarea id="importTextInput" rows="7" placeholder="2026-06-01,55.8&#10;2026-06-02,55.6&#10;2026-06-03,55.7"></textarea>
+        </label>
+        <p class="import-hint">每行格式：日期,体重。可选第三列时间，例如 2026-06-01,55.8,07:10。</p>
+        <p id="importMessage" class="import-message" aria-live="polite"></p>
+        <button class="primary-button" value="default" type="submit">导入</button>
       </form>
     </dialog>
 

@@ -2,7 +2,7 @@
 
 [中文](README.zh-CN.md) | English
 
-A minimal weight-tracking PWA. Each morning, enter only your body weight. The app uses yesterday's change, the 3-day trend, and your target weight to suggest today's eating strategy.
+A minimal weight-tracking PWA. Enter your morning weight as the main daily input, optionally add evening weight, and use the app to monitor morning trends plus overnight weight drop.
 
 ## Links
 
@@ -47,19 +47,45 @@ Desktop:
 
 ## Features
 
-- Enter only one weight number per day
+- Morning weight as the primary daily record
+- Optional evening weight
+- Overnight drop: previous evening weight minus next morning weight
 - Default target weight: 55 kg
 - Automatic modes: normal day, tighten day, correction day, recovery day
-- Shows change from yesterday, 3-day trend, and target gap
-- Trend chart for the latest 14 records
+- Shows change from yesterday morning, overnight drop, 3-day trend, and target gap
+- Line chart for the latest 14 morning/evening measurement points
+- Weight value shown on each chart point
+- Tap or hover a chart point to see date, time, and weight
+- Export a JSON backup from the settings dialog
+- Import a JSON backup or pasted historical morning weights
 - Installable on mobile home screens
 - Offline support
+
+## Note
+
+Overnight drop is a trend signal, not a precise metabolism test. Daily weight changes are affected by hydration, salt, carbohydrates, digestion, bowel movements, sleep, and menstrual cycle.
 
 ## Data Privacy
 
 All records are stored in the current device's browser local storage. The app does not upload your weight data to a server and does not sync data across devices.
 
 If you switch phones, clear browser data, or use another browser, your history will not move automatically.
+
+Use `Settings -> Export backup` before switching devices or clearing browser data. The backup is a JSON file that can be imported later.
+
+For old morning-only records, use `Settings -> Import historical data` and paste one record per line:
+
+```text
+2026-06-01,55.8
+2026-06-02,55.6
+2026-06-03,55.7
+```
+
+An optional third column can provide the measurement time:
+
+```text
+2026-06-01,55.8,07:10
+```
 
 ## Local Preview
 
