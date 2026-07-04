@@ -82,6 +82,7 @@ h2 {
 
 .record-panel,
 .advice-panel,
+.cycle-panel,
 .trend-panel,
 .metric {
   background: var(--surface);
@@ -92,6 +93,7 @@ h2 {
 
 .record-panel,
 .advice-panel,
+.cycle-panel,
 .trend-panel {
   padding: 18px;
   margin-bottom: 14px;
@@ -267,6 +269,39 @@ h2 {
   line-height: 1.45;
 }
 
+.rhythm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.rhythm-card {
+  display: grid;
+  gap: 5px;
+  padding: 11px 12px;
+  border-radius: 8px;
+  background: #f2f5f2;
+}
+
+.rhythm-card span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 850;
+}
+
+.rhythm-card strong {
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.rhythm-card p {
+  margin: 0;
+  color: #3f4944;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -324,6 +359,30 @@ h2 {
   pointer-events: none;
 }
 
+.goal-line {
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
+.active-goal {
+  stroke: var(--amber);
+}
+
+.history-goal {
+  stroke: #7f8f88;
+  opacity: 0.72;
+}
+
+.goal-label {
+  fill: #5d6862;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.goal-label.active {
+  fill: var(--amber);
+}
+
 .chart-tooltip {
   position: absolute;
   z-index: 2;
@@ -379,12 +438,14 @@ h2 {
   font-weight: 700;
 }
 
-.settings-form input {
+.settings-form input,
+.settings-form select {
   min-height: 44px;
   border: 1px solid #ccd5ce;
   border-radius: 8px;
   padding: 0 12px;
   color: var(--ink);
+  background: #fff;
 }
 
 .settings-form textarea {
@@ -399,10 +460,66 @@ h2 {
 }
 
 .settings-form textarea:focus,
-.settings-form input:focus {
+.settings-form input:focus,
+.settings-form select:focus {
   border-color: var(--accent);
   outline: none;
   box-shadow: 0 0 0 3px rgba(18, 106, 90, 0.16);
+}
+
+.settings-group {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.settings-group legend {
+  padding: 0 6px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 850;
+}
+
+.settings-note {
+  margin: -2px 0 2px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.settings-label {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.weekday-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.weekday-grid label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 8px;
+  border: 1px solid #ccd5ce;
+  border-radius: 8px;
+  background: #f8faf8;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.weekday-grid input {
+  width: 16px;
+  min-height: 16px;
+  margin: 0 5px 0 0;
 }
 
 .backup-actions {
@@ -465,6 +582,7 @@ h2 {
 
   .record-panel,
   .advice-panel,
+  .cycle-panel,
   .trend-panel {
     padding: 14px;
   }
@@ -485,6 +603,14 @@ h2 {
   }
 
   .backup-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .weekday-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rhythm-grid {
     grid-template-columns: 1fr;
   }
 

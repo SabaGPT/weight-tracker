@@ -56,6 +56,12 @@ Desktop:
 - Line chart for the latest 14 morning/evening measurement points
 - Weight value shown on each chart point
 - Tap or hover a chart point to see date, time, and weight
+- Keeps the completed first-stage target line while showing the active second-stage target
+- Optional menstrual-cycle context for interpreting weight fluctuation
+- Training guidance with duration, cardio/strength split, heart-rate range, and a Pilates + HIIT template
+- Fixed training weekdays for equipment-based sessions; non-fixed days avoid large-equipment recommendations
+- Rhythm panel is limited to movement and cycle interpretation; diet stays in the main daily strategy
+- Cycle labels use "cycle day N" to mean days counted from the latest period start
 - Export a JSON backup from the settings dialog
 - Import a JSON backup or pasted historical morning weights
 - Installable on mobile home screens
@@ -64,6 +70,21 @@ Desktop:
 ## Note
 
 Overnight drop is a trend signal, not a precise metabolism test. Daily weight changes are affected by hydration, salt, carbohydrates, digestion, bowel movements, sleep, and menstrual cycle.
+
+Cycle and training suggestions are conservative planning aids, not medical advice. The app uses cycle dates and training settings to adjust intensity suggestions, but symptoms, sleep, pain, and fatigue should override the template.
+
+The daily strategy is the source of truth for eating guidance. The rhythm panel should not override it; it only explains cycle context and adjusts movement intensity. For example, "cycle day 9 · follicular phase" means the 9th day from the latest period start, not the 9th day inside the follicular phase.
+
+## Data Migration
+
+The app stores `schemaVersion: 2` data. Older browser data is migrated automatically:
+
+- Existing weight entries are kept.
+- Old `targetWeight` becomes the active second-stage goal.
+- A completed first-stage goal line is created from the latest morning record when needed.
+- Cycle settings default to off until configured.
+- Training defaults to a weekly Pilates + HIIT template.
+- Fixed training days default to Tuesday and Friday, with 40 minutes Pilates equipment plus 15 minutes HIIT.
 
 ## Data Privacy
 

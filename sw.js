@@ -1,4 +1,4 @@
-const CACHE_NAME = "weight-feedback-controller-v6";
+const CACHE_NAME = "weight-feedback-controller-v12";
 const APP_SHELL = [
   "./",
   "./index.html",

@@ -60,6 +60,18 @@
         <ul id="adviceList" class="advice-list"></ul>
       </section>
 
+      <section class="cycle-panel" id="cyclePanel" aria-labelledby="cyclePhase">
+        <div class="mode-row">
+          <div>
+            <p class="eyebrow">身体节律</p>
+            <h2 id="cyclePhase">训练建议</h2>
+          </div>
+          <span class="mode-badge normal">运动</span>
+        </div>
+        <p id="cycleSummary" class="advice-summary">今日运动、周期解读和饮食微调会显示在这里。</p>
+        <div id="cycleList" class="rhythm-grid"></div>
+      </section>
+
       <section class="metrics-grid four" aria-label="体重指标">
         <div class="metric">
           <span>比昨天早晨</span>
@@ -94,10 +106,25 @@
           <h2>设置</h2>
           <button class="icon-button" value="cancel" type="submit" aria-label="关闭">×</button>
         </div>
-        <label>
-          <span>目标体重 kg</span>
-          <input id="targetWeightInput" type="number" inputmode="decimal" min="20" max="300" step="0.1" required>
-        </label>
+        <fieldset class="settings-group">
+          <legend>目标</legend>
+          <p class="settings-note">默认保留第一阶段目标线，第二阶段目标用于当前差距计算。</p>
+          <label>
+            <span>第一阶段目标 kg</span>
+            <input id="phaseOneTargetInput" type="number" inputmode="decimal" min="20" max="300" step="0.1" required>
+          </label>
+          <label>
+            <span>第一阶段完成日期</span>
+            <input id="phaseOneDateInput" type="date">
+          </label>
+          <label>
+            <span>第二阶段目标 kg</span>
+            <input id="phaseTwoTargetInput" type="number" inputmode="decimal" min="20" max="300" step="0.1" required>
+          </label>
+        </fieldset>
+        <fieldset class="settings-group">
+          <legend>饮食窗口</legend>
+          <p class="settings-note">推荐默认：07:00 开始，19:00 前结束，形成 12 小时空腹窗口。</p>
         <label>
           <span>早餐时间</span>
           <input id="firstMealInput" type="time" required>
@@ -110,6 +137,70 @@
           <span>允许严格纠偏建议</span>
           <input id="strictModeInput" type="checkbox">
         </label>
+        </fieldset>
+        <fieldset class="settings-group">
+          <legend>女性周期</legend>
+          <p class="settings-note">推荐默认：平均周期 28 天，月经 5 天。开始日期必须按你的真实记录填写。</p>
+          <label class="toggle-row">
+            <span>启用周期参考</span>
+            <input id="cycleEnabledInput" type="checkbox">
+          </label>
+          <label>
+            <span>最近一次月经开始日期</span>
+            <input id="lastPeriodInput" type="date">
+          </label>
+          <label>
+            <span>平均周期天数</span>
+            <input id="cycleLengthInput" type="number" inputmode="numeric" min="21" max="45" step="1">
+          </label>
+          <label>
+            <span>月经持续天数</span>
+            <input id="periodLengthInput" type="number" inputmode="numeric" min="2" max="10" step="1">
+          </label>
+        </fieldset>
+        <fieldset class="settings-group">
+          <legend>训练</legend>
+          <p class="settings-note">推荐默认：40 岁，每周 2 次，周二/周五，普拉提床器械 40 分钟 + HIIT 15 分钟。</p>
+          <label>
+            <span>年龄</span>
+            <input id="ageInput" type="number" inputmode="numeric" min="18" max="80" step="1">
+          </label>
+          <label>
+            <span>每周固定训练次数</span>
+            <input id="weeklySessionsInput" type="number" inputmode="numeric" min="0" max="7" step="1">
+          </label>
+          <label>
+            <span>单次训练分钟</span>
+            <input id="sessionMinutesInput" type="number" inputmode="numeric" min="10" max="180" step="5">
+          </label>
+          <label>
+            <span>训练模板</span>
+            <select id="trainingTemplateInput">
+              <option value="pilates_hiit">普拉提 + HIIT</option>
+              <option value="strength_cardio">力量训练 + 有氧</option>
+              <option value="cardio">有氧训练</option>
+              <option value="light">轻活动</option>
+            </select>
+          </label>
+          <div class="settings-label">固定训练日</div>
+          <div class="weekday-grid" aria-label="固定训练日">
+            <label><input name="fixedWeekday" type="checkbox" value="1">周一</label>
+            <label><input name="fixedWeekday" type="checkbox" value="2">周二</label>
+            <label><input name="fixedWeekday" type="checkbox" value="3">周三</label>
+            <label><input name="fixedWeekday" type="checkbox" value="4">周四</label>
+            <label><input name="fixedWeekday" type="checkbox" value="5">周五</label>
+            <label><input name="fixedWeekday" type="checkbox" value="6">周六</label>
+            <label><input name="fixedWeekday" type="checkbox" value="0">周日</label>
+          </div>
+          <label>
+            <span>普拉提床器械分钟</span>
+            <input id="pilatesMinutesInput" type="number" inputmode="numeric" min="0" max="120" step="5">
+          </label>
+          <label>
+            <span>HIIT 有氧分钟</span>
+            <input id="hiitMinutesInput" type="number" inputmode="numeric" min="0" max="60" step="5">
+          </label>
+        </fieldset>
         <div class="backup-actions">
           <button class="secondary-button" id="exportButton" type="button">导出数据备份</button>
           <button class="secondary-button" id="importButton" type="button">导入历史数据</button>
