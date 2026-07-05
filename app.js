@@ -60,6 +60,11 @@ const elements = {
   threeDayMetric: document.querySelector("#threeDayMetric"),
   targetMetric: document.querySelector("#targetMetric"),
   entryCount: document.querySelector("#entryCount"),
+  chartControls: document.querySelector("#chartControls"),
+  chartWindowInput: document.querySelector("#chartWindowInput"),
+  chartWindowLabel: document.querySelector("#chartWindowLabel"),
+  chartRecentButton: document.querySelector("#chartRecentButton"),
+  chartAllButton: document.querySelector("#chartAllButton"),
   chart: document.querySelector("#chart"),
   installButton: document.querySelector("#installButton"),
   installDialog: document.querySelector("#installDialog"),
@@ -95,6 +100,8 @@ const elements = {
 
 let state = loadState();
 let deferredInstallPrompt = null;
+let chartWindowSize = 14;
+let chartShowsAll = false;
 
 function structuredCopy(value) {
   return JSON.parse(JSON.stringify(value));
@@ -855,8 +862,45 @@ function trendLabel(delta) {
   return "持平";
 }
 
+function visibleChartPoints() {
+  const points = measurementPoints();
+  if (points.length <= 14) return points;
+  const visibleCount = chartShowsAll
+    ? points.length
+    : clamp(Math.round(chartWindowSize), 2, points.length);
+  return points.slice(-visibleCount);
+}
+
+function updateChartControls(totalPoints, visiblePoints) {
+  if (!elements.chartControls) return;
+
+  if (totalPoints < 2) {
+    elements.chartControls.hidden = true;
+    return;
+  }
+
+  const canZoom = totalPoints > 14;
+  const shownPoints = canZoom ? visiblePoints : totalPoints;
+
+  elements.chartControls.hidden = false;
+  elements.chartWindowInput.min = String(Math.min(2, totalPoints));
+  elements.chartWindowInput.max = String(totalPoints);
+  elements.chartWindowInput.value = String(shownPoints);
+  elements.chartWindowInput.disabled = !canZoom;
+  elements.chartWindowLabel.textContent = !canZoom
+    ? `已显示全部 ${totalPoints} 个点`
+    : shownPoints === totalPoints
+      ? `显示全部 ${totalPoints} 个点`
+      : `显示最近 ${shownPoints}/${totalPoints} 个点`;
+  elements.chartRecentButton.disabled = !canZoom || shownPoints === Math.min(14, totalPoints);
+  elements.chartAllButton.disabled = !canZoom || shownPoints === totalPoints;
+}
+
 function renderChart() {
-  const entries = latestMeasurementPoints(14);
+  const allPoints = measurementPoints();
+  const entries = visibleChartPoints();
+  updateChartControls(allPoints.length, entries.length);
+
   if (entries.length < 2) {
     elements.chart.innerHTML = '<div class="empty-chart">至少 2 个体重点后显示折线图</div>';
     return;
@@ -873,6 +917,7 @@ function renderChart() {
   const xStep = (width - padding * 2) / (entries.length - 1);
   const yForWeight = (weight) => height - padding - ((weight - min) / span) * (height - padding * 2);
 
+  const labelStep = entries.length <= 18 ? 1 : Math.ceil(entries.length / 12);
   const points = entries.map((entry, index) => {
     const x = padding + index * xStep;
     const y = yForWeight(entry.weight);
@@ -901,7 +946,9 @@ function renderChart() {
         return `
           <g>
             <circle class="chart-point" data-index="${index}" cx="${point.x}" cy="${point.y}" r="6" fill="#0a463b" tabindex="0" role="button" aria-label="${escapeHtml(summary)}"></circle>
-            <text class="chart-label" x="${point.x}" y="${point.labelY}" text-anchor="middle">${point.weight.toFixed(1)}</text>
+            ${index % labelStep === 0 || index === points.length - 1
+              ? `<text class="chart-label" x="${point.x}" y="${point.labelY}" text-anchor="middle">${point.weight.toFixed(1)}</text>`
+              : ""}
           </g>
         `;
       }).join("")}
@@ -1090,6 +1137,25 @@ elements.importForm.addEventListener("submit", async (event) => {
   } catch (error) {
     elements.importMessage.textContent = error.message;
   }
+});
+
+elements.chartWindowInput.addEventListener("input", () => {
+  const totalPoints = measurementPoints().length;
+  chartWindowSize = Number(elements.chartWindowInput.value);
+  chartShowsAll = chartWindowSize >= totalPoints;
+  renderChart();
+});
+
+elements.chartRecentButton.addEventListener("click", () => {
+  chartShowsAll = false;
+  chartWindowSize = 14;
+  renderChart();
+});
+
+elements.chartAllButton.addEventListener("click", () => {
+  chartShowsAll = true;
+  chartWindowSize = measurementPoints().length;
+  renderChart();
 });
 
 window.addEventListener("beforeinstallprompt", (event) => {

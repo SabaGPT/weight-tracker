@@ -53,7 +53,8 @@ Desktop:
 - Default target weight: 55 kg
 - Automatic modes: normal day, tighten day, correction day, recovery day
 - Shows change from yesterday morning, overnight drop, 3-day trend, and target gap
-- Line chart for the latest 14 morning/evening measurement points
+- Line chart for morning/evening measurement points, defaulting to the latest 14 for readability
+- Chart zoom controls: keep a recent view, expand the visible window, or show all data points
 - Weight value shown on each chart point
 - Tap or hover a chart point to see date, time, and weight
 - Keeps the completed first-stage target line while showing the active second-stage target

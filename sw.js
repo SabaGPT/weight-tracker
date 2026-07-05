@@ -1,9 +1,9 @@
-const CACHE_NAME = "weight-feedback-controller-v12";
+const CACHE_NAME = "weight-feedback-controller-v14";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css",
-  "./app.js",
+  "./styles.css?v=14",
+  "./app.js?v=14",
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",

@@ -330,6 +330,47 @@ h2 {
   font-size: 1.22rem;
 }
 
+.chart-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  align-items: end;
+  margin-top: 12px;
+}
+
+.chart-zoom {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.chart-zoom span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.chart-zoom input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.chart-buttons {
+  display: flex;
+  gap: 7px;
+}
+
+.secondary-button.compact {
+  min-height: 36px;
+  padding: 0 11px;
+  font-size: 0.86rem;
+}
+
+.secondary-button:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+
 .chart {
   position: relative;
   width: 100%;
@@ -635,6 +676,16 @@ h2 {
   .metric strong {
     font-size: 1rem;
     overflow-wrap: anywhere;
+  }
+
+  .chart-controls {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .chart-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 
   .chart {

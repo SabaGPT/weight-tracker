@@ -11,7 +11,7 @@
     <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=14">
   </head>
   <body>
     <main class="app-shell">
@@ -95,6 +95,16 @@
         <div class="section-heading">
           <h2 id="trendTitle">体重变化</h2>
           <p id="entryCount">0 条记录</p>
+        </div>
+        <div class="chart-controls" id="chartControls" hidden>
+          <label class="chart-zoom">
+            <span id="chartWindowLabel">显示最近 14 个点</span>
+            <input id="chartWindowInput" type="range" min="2" max="14" value="14">
+          </label>
+          <div class="chart-buttons">
+            <button class="secondary-button compact" id="chartRecentButton" type="button">最近 14</button>
+            <button class="secondary-button compact" id="chartAllButton" type="button">全部</button>
+          </div>
         </div>
         <div id="chart" class="chart" role="img" aria-label="最近早晚体重变化折线图"></div>
       </section>
@@ -243,6 +253,6 @@
       </div>
     </dialog>
 
-    <script src="app.js" defer></script>
+    <script src="app.js?v=14" defer></script>
   </body>
 </html>
